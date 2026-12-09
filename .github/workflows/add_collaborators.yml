@@ -26,8 +26,18 @@ jobs:
       - name: Checkout Repo
         if: steps.admin-token.outputs.available == 'true'
         uses: actions/checkout@v2
-      - name: Add Collaborators
+      - name: Check for collaborator list
+        id: collaborator-list
         if: steps.admin-token.outputs.available == 'true'
+        run: |
+          if [ -s COLLABORATORS ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "COLLABORATORS is missing or empty. Skipping collaborator updates."
+          fi
+      - name: Add Collaborators
+        if: steps.collaborator-list.outputs.available == 'true'
         uses: actions/github-script@v4.0.2
         with:
           github-token: ${{secrets.ADMIN_GITHUB_TOKEN}}
