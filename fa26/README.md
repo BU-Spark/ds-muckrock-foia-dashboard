@@ -1,51 +1,40 @@
-# FA26: FOIA annual report data
+# FA26 FOIA project
 
-FOIA annual report data from foia.gov for fiscal years 2008-2025. Every federal agency files one report per year. The report is split into 32 data types (Requests, Exemptions, Appeals, Backlog, ...); `dataset/data_type_map.csv` lists them all.
+The Fall 2026 BU Spark! team built these datasets and tools for MuckRock using
+federal FOIA annual reports for FY2008–FY2025.
 
-## Folder layout
-
-```
-fa26/
-├── scripts/                  code that downloads and builds the data
-│   ├── foia_downloader.py        downloads one CSV per data type per year from foia.gov
-│   ├── inspect_foia_page.py      helper to fix the downloader if the foia.gov page changes
-│   ├── README_foia_downloader.md how to run the downloader
-│   ├── merge_by_year.py          builds dataset/agency_level/ from the yearly zips
-│   └── clean_text_03_06_11.py    text clean-up used for the component-level text columns
-├── pipeline/                 yearly update of dataset/component_level/ from the foia.gov API
-│                             (runs on the 1st and 15th of each month on GitHub Actions; see pipeline/README.md)
-└── dataset/
-    ├── data_type_map.csv     the 32 data types: number, foia.gov name, file name, column prefix
-    ├── raw_agency_level/     raw downloads: <year>/NN_<data type>.csv, agency totals only (no components)
-    ├── agency_level/         cleaned: one row per agency per year (start here); api_fills/ holds API rows the zips lack
-    ├── component_level/      cleaned: one row per agency office (component) per year
-    └── pipeline_work/        the pipeline's raw downloads, build area and check reports
-```
-
-## Which file to use
-
-| Question | File |
+| What you need | Where to start |
 |---|---|
-| Agency totals over time | `dataset/agency_level/FOIA_agency_FY2008-2025.csv` |
-| One year only | `dataset/agency_level/FY<year>.csv` |
-| Numbers for each office inside an agency | `dataset/component_level/component_master_no_03_06_11.csv` |
-| Exemption 3 statutes | `dataset/agency_level/exemption_statutes_FY2008-2025.csv` (agency) or `dataset/component_level/exemption_statutes_06.csv` (component) |
-| Free-text "Other" denial reasons | `dataset/component_level/other_reasons_03_11.csv` |
+| Agency totals and original exports | [Agency-level tables](dataset/agency_level/) · [Raw annual exports](dataset/raw_agency_level/) |
+| Component data used by the dashboard | [Component-level tables](dataset/component_level/) · [Data type map](dataset/data_type_map.csv) |
+| Dashboard preview and JSON rebuild | [Dashboard README](foia_dashboard/README.md) |
+| Annual data updates and validation | [Pipeline README](pipeline/README.md) |
+| Public guides and charts | [Public guides](guide/) |
+| Analysis and storylines | [Analysis notebook](analysis/) · [Storyline notebooks](storyline/) |
+| Handoff and known data issues | [Dataset handoff](../dataset-documentation/DATASETDOC-fa26.md) · [Lessons learned](lessons-learned.md) |
 
-Each data folder has its own README with column definitions and known issues.
+## Preview the dashboard
 
-## How the data was collected
-
-All data is public and comes from foia.gov in four ways:
-
-1. **Report page, by browser automation** (`scripts/foia_downloader.py` → `dataset/raw_agency_level/`). The script uses Playwright to drive Chromium on foia.gov's "Create an Annual Report" page. For each year and data type it selects all agencies, clicks View Report, waits for the page to finish loading its data from api.foia.gov, then clicks Download CSV.
-2. **Yearly bulk zips** (input to `scripts/merge_by_year.py` → `dataset/agency_level/`). These are the "All Agency Data set" CSV zips from https://www.foia.gov/foia-dataset-download.html. They are downloaded by hand and not stored in this repo.
-3. **Gap fills.** Thirteen tables in the zips are blank, incomplete or mislabeled. `merge_by_year.py` replaces them with the matching single-table downloads in `dataset/raw_agency_level/` (method 1). Agency-years missing from the zips were taken from the foia.gov API (`dataset/agency_level/api_fills/`).
-4. **foia.gov API** (→ `dataset/component_level/`). The component-level tables are built from the API's annual reports (api.foia.gov, the data behind foia.gov's report pages), downloaded October 18-19, 2026. New years are added by `pipeline/` (see pipeline/README.md). The dashboard (`dashboard_v4d`) reads `component_level/` from this repository every month.
-
-## Setup
+From the repository root:
 
 ```bash
-pip install pandas playwright
-playwright install chromium
+python fa26/foia_dashboard/tools/serve.py 8000 fa26/foia_dashboard/docs
 ```
+
+Open [localhost:8000](http://localhost:8000/). The bundled site reads
+`docs/data/foia.json` within the dashboard folder. After a component CSV update,
+follow the [dashboard rebuild instructions](foia_dashboard/README.md) to refresh
+that JSON. The public dashboard refreshes separately.
+
+## Update the data
+
+The [annual pipeline](pipeline/README.md) reads the FOIA.gov API and validates
+the component tables before proposing an update to `fa26-dev`. The GitHub
+schedule requires the workflow on the repository’s default branch and an
+Actions secret named `FOIA_API_KEY`.
+
+For standalone exports, see [Jingyi’s FOIA.gov downloader](dataset/foia_agency_downloader.py)
+and [Bekayim’s bulk ZIP exporter](scripts/agency_files_yearly.py). The bulk ZIP
+exporter can undercount repeated Exemption 3 statute entries. Use the
+[row-level statutes table](dataset/agency_level/exemption_statutes_FY2008-2025.csv)
+for statute analysis.
