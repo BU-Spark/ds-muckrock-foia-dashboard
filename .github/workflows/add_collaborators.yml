@@ -12,9 +12,22 @@ jobs:
   add-collaborators:
     runs-on: ubuntu-latest
     steps:
+      - name: Check for admin token
+        id: admin-token
+        env:
+          ADMIN_GITHUB_TOKEN: ${{ secrets.ADMIN_GITHUB_TOKEN }}
+        run: |
+          if [ -n "$ADMIN_GITHUB_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "ADMIN_GITHUB_TOKEN is absent. Skipping collaborator updates."
+          fi
       - name: Checkout Repo
+        if: steps.admin-token.outputs.available == 'true'
         uses: actions/checkout@v2
       - name: Add Collaborators
+        if: steps.admin-token.outputs.available == 'true'
         uses: actions/github-script@v4.0.2
         with:
           github-token: ${{secrets.ADMIN_GITHUB_TOKEN}}
