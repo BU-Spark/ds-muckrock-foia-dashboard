@@ -253,12 +253,15 @@ on:
 
 ## 8. How the update reaches the dashboard
 
-After a data PR is merged into `fa26-dev`, follow the
-[dashboard build instructions](../foia_dashboard/README.md) to regenerate
-`fa26/foia_dashboard/docs/data/foia.json` from the updated component master.
-Include the regenerated JSON in a PR to `main`. The
-[Pages workflow](../../.github/workflows/dashboard-pages.yml) publishes the
-static dashboard from `main`. Check that the expected fiscal year appears on
+After a data PR is merged into `fa26-dev`, the
+[dashboard data release workflow](../../.github/workflows/dashboard-data-pr.yml)
+checks hourly for changes to the component CSVs. If the data changed, it
+rebuilds `fa26/foia_dashboard/docs/data/foia.json` and opens or updates a
+single PR to `main`. You can also run it manually from `main` in Actions.
+
+Review and merge that PR to publish the updated dashboard. The
+[Pages workflow](../../.github/workflows/dashboard-pages.yml) deploys the
+static files from `main`. Check that the expected fiscal year appears on
 the [live dashboard](https://bu-spark.github.io/ds-muckrock-foia-dashboard/).
 
 ## 9. How to verify the automatic update is working
@@ -314,7 +317,7 @@ When the pull request "Data update: FY<year> …" appears:
    - *Components do not add up*, *blank totals*, *negative numbers*: add them to "Known issues" in `component_level/README.md` and `component_documentation.md`.
 4. **Update the documentation.** Add the Summary line to the per-year tables in `dataset_documentation/FOIA_dataset_documentation.md` and `component_level/component_documentation.md`. Change "FY2008–2025" to the new range where it appears.
 5. **Merge** into `fa26-dev` (the pull request already targets it). The component-level files now include the new year.
-6. **Dashboard.** Rebuild the dashboard JSON and publish it as described in section 8.
+6. **Dashboard.** Review and merge the automated dashboard release PR as described in section 8.
 
 ## 12. Quarterly data (idle by default)
 
