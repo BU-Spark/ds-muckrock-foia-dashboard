@@ -1,13 +1,10 @@
-
 <h1 align="center">
+  <a href="https://www.bu.edu/spark/"><img src="https://www.bu.edu/spark/files/2023/08/logo.png" alt="BU Spark!" width="200"></a>
   <br>
-  <a href="https://www.bu.edu/spark/" target="_blank"><img src="https://www.bu.edu/spark/files/2023/08/logo.png" alt="BUSpark" width="200"></a>
-  <br>
-  Project README Template <change to project name>
-  <br>
+  MuckRock FOIA Dashboard
 </h1>
 
-<h4 align="center">A template for the project readme file. </h4> <change to repo short description>
+<h4 align="center">Explore federal FOIA annual reports from FY2008 through FY2025.</h4>
 
 <p align="center">
   <a href="#key-features">Key Features</a> •
@@ -17,62 +14,32 @@
 </p>
 
 ## Key Features
-In this section you will be including a list of key features of your code/project.
 
-You should also include a short description of what each part of your code does. (Detailed description in the readme of each directory, if applicable)
-* /path/to/directory - function and description
-  - Key notes
-* /path/to/script - function and description
-  - Key notes
-* Lorem Ipsum - Dolor Sit Amet
-  - Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-* Duis Aute Irure Dolor
-  - Excepteur sint occaecat
-* Excepteur Sint Occaecat
-  - Curabitur efficitur, nunc non ultricies gravida, felis purus posuere eros, sed faucibus sapien est nec quam. Nulla at nisl nisl.
- 
+- [Interactive dashboard](https://crazythursv50.github.io/DS701-Muckrock-Foia-project-dashboard/) for exploring requests, outcomes, and backlogs by year, agency, and component.
+- [Annual update pipeline](fa26/pipeline/README.md) that downloads FOIA.gov reports, rebuilds the component tables, and validates the results.
+- [Public guides](fa26/guide/), [analysis notebook](fa26/analysis/), and [storyline notebooks](fa26/storyline/) for interpreting the data.
+
 ## How To Use
 
-To clone and run this application, you'll need <a href="https://git-scm.com" target="_blank">Git</a>
-From your command line:
+Clone the FA26 branch and start the local dashboard:
 
 ```bash
-# Clone this repository
-$ git clone [repo link]
-
-# Further Instructions
-...
+git clone --branch fa26-dev https://github.com/BU-Spark/ds-muckrock-foia-dashboard.git
+cd ds-muckrock-foia-dashboard
+python fa26/foia_dashboard/tools/serve.py 8000 fa26/foia_dashboard/docs
 ```
 
-Create a new branch from dev, add changes on the new branch you just created.
+Open [localhost:8000](http://localhost:8000/). See the [FA26 project guide](fa26/README.md) for dashboard rebuilds and pipeline setup.
 
-You will want to look into <a href="https://git-scm.com/docs/git-branch" target="_blank">git branch</a> and <a href="https://git-scm.com/docs/git-checkout" target="_blank">git checkout</a>
-
-```bash
-# Create and Checkout a new branch if it doesn't exist
-$ git checkout -b your-branch main
-...
-```
-
-Open a Pull Request to dev. Add your PM and TPM as reviewers. 
-
-At the end of the semester during project wrap up open a final Pull Request to main from dev branch.
- 
 ## Project Description
 
-In this section, you should include the project description, either from the client or spark.
+The Fall 2026 BU Spark! team worked with MuckRock’s Data Liberation Project to make federal Freedom of Information Act (FOIA) annual report data easier to explore and reuse. The project combines records from FOIA.gov into documented datasets, provides an interactive dashboard, and includes a repeatable process for adding future fiscal years.
 
-Please make sure it reflects what you see on the documents (project description) you recieved.
+## Data Locations
 
-* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Donec vel nunc at libero ultrices tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris ut ligula nec risus posuere ultricies at et ligula. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
-* Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-## Data locations
-
-In this section, you should include the location of all of your datasets for the project (if applicable)
-
-<a href="dataset-documentation">Dataset Documentation</a>
-* Location 1: [location]
-  - [description]
-* Location 2: [location]
-  - [description]
+| Location | Contents |
+|---|---|
+| [Agency-level tables](fa26/dataset/agency_level/) | Annual agency totals |
+| [Component-level tables](fa26/dataset/component_level/) | Office-level records and the master CSV used to build the dashboard data |
+| [Raw annual exports](fa26/dataset/raw_agency_level/) | FOIA.gov source CSVs by fiscal year |
+| [Dataset documentation](dataset-documentation/DATASETDOC-fa26.md) | Sources, methods, known issues, and handoff notes |
