@@ -24,7 +24,7 @@ python fa26/foia_dashboard/tools/serve.py 8000 fa26/foia_dashboard/docs
 Open [localhost:8000](http://localhost:8000/). The bundled site reads
 `docs/data/foia.json` within the dashboard folder. After a component CSV update,
 follow the [dashboard rebuild instructions](foia_dashboard/README.md) to refresh
-that JSON. The public dashboard refreshes separately.
+that JSON. GitHub Pages deploys the bundled JSON from `main`.
 
 ## Update the data
 

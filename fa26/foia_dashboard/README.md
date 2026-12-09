@@ -2,7 +2,7 @@
 
 Federal FOIA annual report data, FY2008–FY2025, by agency and component. Built for MuckRock's Data Liberation Project.
 
-Live: https://crazythursv50.github.io/DS701-Muckrock-Foia-project-dashboard/
+Live: https://bu-spark.github.io/ds-muckrock-foia-dashboard/
 
 ## Files
 

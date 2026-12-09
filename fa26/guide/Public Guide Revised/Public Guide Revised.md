@@ -18,7 +18,7 @@ Readers can enter the dashboard through six questions drawn from the project bri
 
 ![Dashboard overview](structure_assets/figure_1.png)
 
-[Explore the FOIA Dashboard](https://crazythursv50.github.io/DS701-Muckrock-Foia-project-dashboard/)
+[Explore the FOIA Dashboard](https://bu-spark.github.io/ds-muckrock-foia-dashboard/)
 
 Three findings help put these questions in context: how much overdue work remains, what happens when requests close, and how incoming work compares with staffing.
 

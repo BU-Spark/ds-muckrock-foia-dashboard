@@ -1,7 +1,7 @@
 [
   {
     "file": "dashboard_q1_1.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "c6f8d7c9e20219894c31c0618c3d9bb4c639ef74ec27d5404959daf25393cdc6",
     "question": 1,
     "title": "Requests received and processed",
@@ -12,7 +12,7 @@
   },
   {
     "file": "dashboard_q1_2.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "a5ad8bec26054716879e5ea1db8d3a7204ee6dbc3766d9bf58b21a7ea3802141",
     "question": 1,
     "title": "Requests received by agency, FY2025",
@@ -32,7 +32,7 @@
   },
   {
     "file": "dashboard_q2_2.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "4914b7730fe290e76868d234f73ed1eaf41e61e76af73f876b759642669c69c0",
     "question": 2,
     "title": "Processed within 20 working days, by track and agency, FY2025",
@@ -43,7 +43,7 @@
   },
   {
     "file": "dashboard_q3_1.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "b7432d9dd10817e0659f17d168a6d78671da1d1c69ca83f66c095057d6a602be",
     "question": 3,
     "title": "Backlog, staff and cost over time",
@@ -68,7 +68,7 @@
   },
   {
     "file": "dashboard_q4_legend.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "9a4543972c644b04d6c6791c045566dc0949c3aa91fee18fe6447ca6fb350f4f",
     "question": 4,
     "title": "Existing shared outcome legend",
@@ -78,7 +78,7 @@
   },
   {
     "file": "dashboard_q4_1.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "edf49ac2077a807c3d2db5589231ef0c700709cf4301f15a886b71646e3d325c",
     "question": 4,
     "title": "What happened to processed requests",
@@ -89,7 +89,7 @@
   },
   {
     "file": "dashboard_q4_3.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "037a1d2c95b01041e5786422376e0f4718a2a4b4a2f51337b350eb3de771bc1b",
     "question": 4,
     "title": "Number of times each exemption was applied, FY2025",
@@ -118,7 +118,7 @@
   },
   {
     "file": "dashboard_q5_legend.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "9ff6fd5c97940c2e85907c23d931883143564b1131a194adad91199b98b18c64",
     "question": 5,
     "title": "Existing shared outcome legend",
@@ -128,7 +128,7 @@
   },
   {
     "file": "dashboard_q5_1.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "4912e1826fe6f2ab3f2bc5ce356a5c8fb85db76ebc6669309fbfe7062aa6a08c",
     "question": 5,
     "title": "How processed appeals ended",
@@ -139,7 +139,7 @@
   },
   {
     "file": "dashboard_q5_2.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "1b81070fbef4248469b92177ddae1c57593dc532ad99c8e1b2df94546af3ffa4",
     "question": 5,
     "title": "How processed appeals ended, by agency, FY2025",
@@ -168,7 +168,7 @@
   },
   {
     "file": "dashboard_q6_3.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "739eff9ab578996283a18883c470b014baf8331d576de17176a524458371f891",
     "question": 6,
     "title": "Backlog and requests received",
@@ -179,7 +179,7 @@
   },
   {
     "file": "dashboard_q6_1.png",
-    "source": "https://crazythursv50.github.io/foia-dashboard-v4c/",
+    "source": "https://bu-spark.github.io/ds-muckrock-foia-dashboard/",
     "sha256": "df119059c715d2cf49a35c7ddb0392cb864d69c6880cad9c9b46fd646919227b",
     "question": 6,
     "title": "Backlog ÷ requests received",
