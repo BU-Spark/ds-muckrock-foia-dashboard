@@ -1,0 +1,61 @@
+Agency Abbreviation,Column,Agency Overall,Components added up,Kind
+USDA,02_Disposition__RequestDispositionTotalQuantity,107,21982.0,does not add up
+USDA,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),4.0,blank total
+DOC,02_Disposition__RequestDispositionTotalQuantity,384,4989.0,does not add up
+DOC,07_Appeals__ProcessingStatisticsPendingAtEndQuantity,374,371.0,does not add up
+DOC,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),1.0,blank total
+DoD,04_ExpeditedProcessing__RequestGrantedQuantity,898,899.0,does not add up
+DoD,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),14.0,blank total
+DoD,21_FeeWaiver__RequestDeniedQuantity,850,860.0,does not add up
+DoD,22_Personnel__FullTimeEmployeeQuantity,682,681.0,does not add up
+DOE,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),45.0,blank total
+DOJ,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),1045.0,blank total
+DOL,02_Disposition__RequestDispositionTotalQuantity,143,17038.0,does not add up
+DOL,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),52.0,blank total
+VA,01_Requests__ProcessingStatisticsPendingAtEndQuantity,4998,4993.0,does not add up
+VA,01_Requests__ProcessingStatisticsPendingAtStartQuantity,3666,3653.0,does not add up
+VA,01_Requests__ProcessingStatisticsProcessedQuantity,123103,123074.0,does not add up
+VA,01_Requests__ProcessingStatisticsReceivedQuantity,124435,124414.0,does not add up
+VA,02_Disposition__NonExemptionDenialQuantity[Duplicate],789,786.0,does not add up
+VA,02_Disposition__NonExemptionDenialQuantity[ImproperRequest],2197,2193.0,does not add up
+VA,02_Disposition__NonExemptionDenialQuantity[NoRecords],2727,2726.0,does not add up
+VA,02_Disposition__NonExemptionDenialQuantity[NotDescribed],2418,2414.0,does not add up
+VA,02_Disposition__NonExemptionDenialQuantity[Other],2149,2148.0,does not add up
+VA,02_Disposition__NonExemptionDenialQuantity[Withdrawn],659,656.0,does not add up
+VA,02_Disposition__RequestDispositionFullGrantQuantity,2948,2940.0,does not add up
+VA,02_Disposition__RequestDispositionPartialGrantQuantity,103090,103085.0,does not add up
+VA,02_Disposition__RequestDispositionTotalQuantity,18334,123074.0,does not add up
+VA,03_DispositionOtherReasons__ComponentOtherDenialReasonQuantity,2149,2148.0,does not add up
+VA,04_ExpeditedProcessing__RequestDeniedQuantity,490,492.0,does not add up
+VA,05_Exemptions__AppliedExemptionQuantity[Ex. 5],1273,1270.0,does not add up
+VA,05_Exemptions__AppliedExemptionQuantity[Ex. 6],95518,95515.0,does not add up
+VA,05_Exemptions__AppliedExemptionQuantity[Ex. 7(C)],2733,2731.0,does not add up
+VA,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),192.0,blank total
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[1-20],89314,89311.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[101-120],3214,3213.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[121-140],1032,1031.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[141-160],4879,4873.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[161-180],1041,1040.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[201-300],429,428.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[21-40],4191,4190.0,does not add up
+VA,16_SimpleRequests__TimeIncrementProcessedQuantity[81-100],2630,2629.0,does not add up
+VA,16_SimpleRequests__TimeIncrementTotalQuantity,112527,112512.0,does not add up
+VA,17_ComplexRequests__TimeIncrementProcessedQuantity[181-200],9,7.0,does not add up
+VA,17_ComplexRequests__TimeIncrementProcessedQuantity[201-300],76,75.0,does not add up
+VA,17_ComplexRequests__TimeIncrementProcessedQuantity[21-40],404,403.0,does not add up
+VA,17_ComplexRequests__TimeIncrementProcessedQuantity[81-100],64,62.0,does not add up
+VA,17_ComplexRequests__TimeIncrementTotalQuantity,6012,6006.0,does not add up
+VA,19_PendingRequests__ComplexPendingRequestStatistics.PendingRequestQuantity,198,196.0,does not add up
+VA,19_PendingRequests__SimplePendingRequestStatistics.PendingRequestQuantity,4580,4579.0,does not add up
+VA,21_FeeWaiver__RequestGrantedQuantity,300,292.0,does not add up
+VA,23_Costs__ProcessingCostAmount,19560819.33,19552555.029999997,does not add up
+VA,23_Costs__TotalCostAmount,20301800.06,20293535.759999998,does not add up
+VA,26_Backlog__BackloggedRequestQuantity,3549,3546.0,does not add up
+VA,29_Comparisons__ItemsProcessedCurrentYearQuantity,123103,123074.0,does not add up
+VA,29_Comparisons__ItemsProcessedLastYearQuantity,119453,119452.0,does not add up
+VA,29_Comparisons__ItemsReceivedCurrentYearQuantity,124435,124414.0,does not add up
+VA,29_Comparisons__ItemsReceivedLastYearQuantity,105725,105711.0,does not add up
+VA,30_ComparisonsRequestsBacklogged__BacklogCurrentYearQuantity,3549,3546.0,does not add up
+VA,30_ComparisonsRequestsBacklogged__BacklogLastYearQuantity,1539,1529.0,does not add up
+EEOC,11_AppealsOtherReasons__ComponentOtherDenialReasonQuantity,(blank),76.0,blank total
+EEOC,19_PendingRequests__SimplePendingRequestStatistics.PendingRequestQuantity,394,391.0,does not add up
