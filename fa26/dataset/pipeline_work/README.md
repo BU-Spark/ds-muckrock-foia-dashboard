@@ -1,6 +1,6 @@
 # pipeline_work: the pipeline's working area
 
-This folder is where the yearly pipeline (`fa26/pipeline/`) keeps its downloads, its work in progress and its reports. **The dashboard does not read anything here.** The dashboard (`fa26/dashboard_v4d`) reads only `../component_level/` and `../data_type_map.csv`, and only step 5 of the pipeline writes to `component_level/`.
+This folder is where the yearly pipeline (`fa26/pipeline/`) keeps its downloads, its work in progress and its reports. **The dashboard does not read anything here.** The dashboard (`fa26/foia_dashboard`) reads only `../component_level/` and `../data_type_map.csv`, and only step 5 of the pipeline writes to `component_level/`.
 
 How the pipeline works, how to run it and how to check it: see [`fa26/pipeline/README.md`](../../pipeline/README.md).
 
@@ -44,7 +44,7 @@ pipeline_work/
 | `reports/FY<year>_component_sum_differences.csv` | step 4 | Every agency and column where the components do not add up to the Agency Overall row, or where the total is blank, with both numbers. |
 | `staging/FY<year>/build_notes.json` | step 3 | How each agency was read: one organization (Agency Overall row only) or with offices, and the number of offices. |
 | `reports/FY<year>_dashboard_check.md` | `dashboard_check.py` (step 4b) | Whether the dashboard's own `prep.py` could read the master table with the new year. It lists the years the dashboard will cover and the new year's agency and component rows. If it failed, the error. |
-| `reports/dashboard_test_FY<year>.md` | `dashboard_test.py` | **IDENTICAL** if the dashboard data built from the pipeline equals the live dashboard data (`dashboard_v4d/docs/data/foia.json`); otherwise what differs. |
+| `reports/dashboard_test_FY<year>.md` | `dashboard_test.py` | **IDENTICAL** if the dashboard data built from the pipeline equals the live dashboard data (`foia_dashboard/docs/data/foia.json`); otherwise what differs. |
 | `reports/self_test_FY<year>.md` | `self_test.py` | **IDENTICAL** if the pipeline rebuilt a published year exactly; otherwise the number of different rows and cells per table. |
 | `reports/self_test_FY<year>_differences.csv` | `self_test.py` | Each difference: table, kind, row, column, published value, rebuilt value. |
 

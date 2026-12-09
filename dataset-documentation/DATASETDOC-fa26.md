@@ -3,7 +3,7 @@
 * What is the project name?  
   * MuckRock: FOIA Dashboard Redesign & Public Guide (Data Liberation Project)  
 * What is the link to your project’s GitHub repository?   
-  * https://github.com/BU-Spark/ds-muckrock-liberation (FA26 work is in the `fa26/` folder, team branch `fa26-dev`)  
+  * https://github.com/BU-Spark/ds-muckrock-foia-dashboard (FA26 work is in the `fa26/` folder, team branch `fa26-dev`)  
 * What is the link to your project’s Google Drive folder? \*\**This should be a Spark\! Owned Google Drive folder \- please contact your PM if you do not have access\*\**  
   * https://drive.google.com/drive/folders/1417PVd4GFNhAT9nRe5JM2p4ejvQYvTCs  
 * In your own words, what is this project about? What is the goal of this project?   
@@ -18,15 +18,15 @@
 ***Dataset Information***
 
 * What data sets did you use in your project? Please provide a link to the data sets, this could be a link to a folder in your GitHub Repo, Spark\! owned Google Drive Folder for this project, or a path on the SCC, etc.  
-  * FOIA annual report data from foia.gov, FY2008–FY2025, stored in [`fa26/dataset/`](https://github.com/BU-Spark/ds-muckrock-liberation/tree/fa26-dev/fa26/dataset):  
-    * [`raw_agency_level/`](https://github.com/BU-Spark/ds-muckrock-liberation/tree/fa26-dev/fa26/dataset/raw_agency_level): foia.gov's own CSV export, 18 year folders × 32 data types = 576 CSV files, agency totals only.  
-    * [`agency_level/`](https://github.com/BU-Spark/ds-muckrock-liberation/tree/fa26-dev/fa26/dataset/agency_level): the 32 tables merged into one row per agency per year (`FOIA_agency_FY2008-2025.csv` and one file per year).  
-    * [`component_level/`](https://github.com/BU-Spark/ds-muckrock-liberation/tree/fa26-dev/fa26/dataset/component_level): built from the foia.gov API; one row per agency × component (office) per year, plus the agency total. This is the main dataset used by the dashboard.  
+  * FOIA annual report data from foia.gov, FY2008–FY2025, stored in [`fa26/dataset/`](../fa26/dataset):  
+    * [`raw_agency_level/`](../fa26/dataset/raw_agency_level): foia.gov's own CSV export, 18 year folders × 32 data types = 576 CSV files, agency totals only.  
+    * [`agency_level/`](../fa26/dataset/agency_level): the 32 tables merged into one row per agency per year (`FOIA_agency_FY2008-2025.csv` and one file per year).  
+    * [`component_level/`](../fa26/dataset/component_level): built from the foia.gov API; one row per agency × component (office) per year, plus the agency total. This is the main dataset used by the dashboard.  
 * Please provide a link to any data dictionaries for the datasets in this project. If one does not exist, please create a data dictionary for the datasets used in this project. **(Example of data dictionary)**   
-  * Full dataset documentation with every column group: [`fa26/dataset/dataset_documentation.md`](https://github.com/BU-Spark/ds-muckrock-liberation/blob/fa26-dev/fa26/dataset/dataset_documentation.md)  
-  * Component-level columns, row types and known issues: [`fa26/dataset/component_level/README.md`](https://github.com/BU-Spark/ds-muckrock-liberation/blob/fa26-dev/fa26/dataset/component_level/README.md)  
-  * Agency-level files and gap fills: [`fa26/dataset/agency_level/README.md`](https://github.com/BU-Spark/ds-muckrock-liberation/blob/fa26-dev/fa26/dataset/agency_level/README.md)  
-  * The 32 data types with their foia.gov names and column prefixes: [`fa26/dataset/data_type_map.csv`](https://github.com/BU-Spark/ds-muckrock-liberation/blob/fa26-dev/fa26/dataset/data_type_map.csv)  
+  * Full dataset documentation with every column group: [`fa26/dataset/dataset_documentation.md`](../fa26/dataset/dataset_documentation.md)  
+  * Component-level columns, row types and known issues: [`fa26/dataset/component_level/README.md`](../fa26/dataset/component_level/README.md)  
+  * Agency-level files and gap fills: [`fa26/dataset/agency_level/README.md`](../fa26/dataset/agency_level/README.md)  
+  * The 32 data types with their foia.gov names and column prefixes: [`fa26/dataset/data_type_map.csv`](../fa26/dataset/data_type_map.csv)  
 * What keywords or tags would you attach to the data set?  
   * Domain(s) of Application: Computer Vision, Object Detection, OCR, Image Classification, Image Segmentation, Facial Recognition, NLP, Topic Modeling, Sentiment Analysis, Named Entity Recognition, Text Classification, Summarization, Anomaly Detection, Other   
     * Other: data cleaning and integration, time series, exploratory data analysis, data visualization  
@@ -64,7 +64,7 @@
     * N/A is spelled 9 different ways, `<1` means less than one day, 4 counts are negative, one date has a different format.  
     * The same Exemption 3 statute is written in many ways (1,588 different texts; 30 for 26 U.S.C. § 6103).  
     * Agencies sometimes revise last year's numbers in this year's report (data types 29–32 show both).  
-    * Full list: [`component_level/README.md`, "Known source issues"](https://github.com/BU-Spark/ds-muckrock-liberation/blob/fa26-dev/fa26/dataset/component_level/README.md).  
+    * Full list: [`component_level/README.md`, "Known source issues"](../fa26/dataset/component_level/README.md).  
 * Is the dataset self-contained, or does it link to or otherwise rely on external resources (e.g., websites, tweets, other datasets)? If it links to or relies on external resources,   
   * The CSVs in the repo are self-contained. New years and refreshes depend on foia.gov and its API (api.foia.gov).  
   * Are there guarantees that they will exist, and remain constant, over time;  
@@ -129,17 +129,17 @@
 * Were any transformations applied to the data (e.g., cleaning mismatched values, cleaning missing values, converting data types, data aggregation, dimensionality reduction, joining input sources, redaction or anonymization, etc.)? If so, please provide a description.   
   * Joining: the 32 tables per year were joined into one wide row per agency (and per component) per year. Data types 03/11 reasons and 06 statutes were moved to their own long tables. Row types and the `Exclude From Component Sum` flag were added so components can be summed correctly. No aggregation, redaction or anonymization.  
 * Was the “raw” data saved in addition to the preprocessed/cleaned/labeled data (e.g., to support unanticipated future uses)? If so, please provide a link or other access point to the “raw” data, this could be a link to a folder in your GitHub Repo, Spark\! owned Google Drive Folder for this project, or a path on the SCC, etc.  
-  * Yes: [`fa26/dataset/raw_agency_level/`](https://github.com/BU-Spark/ds-muckrock-liberation/tree/fa26-dev/fa26/dataset/raw_agency_level) holds foia.gov's CSV exports for every year and data type. The yearly zips are not stored in the repo (they can be downloaded again from foia.gov).  
+  * Yes: [`fa26/dataset/raw_agency_level/`](../fa26/dataset/raw_agency_level) holds foia.gov's CSV exports for every year and data type. The yearly zips are not stored in the repo (they can be downloaded again from foia.gov).  
 * Is the code that was used to preprocess/clean the data available? If so, please provide a link to it (e.g., EDA notebook/EDA script in the GitHub repository).   
-  * [`fa26/scripts/`](https://github.com/BU-Spark/ds-muckrock-liberation/tree/fa26-dev/fa26/scripts): `foia_downloader.py`, `merge_by_year.py`, `clean_text_03_06_11.py`.  
+  * [`fa26/scripts/`](../fa26/scripts): `foia_downloader.py`, `merge_by_year.py`, `clean_text_03_06_11.py`.  
   * Component-level build from the API: [the yearly pipeline](../fa26/pipeline/README.md) downloads annual reports and builds the component tables.  
   * Yearly update pipeline: [`fa26/pipeline/`](../fa26/pipeline/README.md).  
-  * Per-agency files (agencies 1–64 and 65–128) and EDA notebooks are on the team members' branches (`fa26-Jingyi`, `fa26-bekaiym`); the [full analysis notebook](../fa26/analysis/README.md) is included here.
+  * See the [agency downloader](../fa26/dataset/foia_agency_downloader.py), [per-agency exporter](../fa26/scripts/agency_files_yearly.py), [analysis notebook](../fa26/analysis/README.md), and [storyline notebooks](../fa26/storyline/).
 
 *Uses* 
 
 * What tasks has the dataset been used for so far? Please provide a description.   
-  * The interactive FOIA dashboard (https://crazythursv50.github.io/DS701-Muckrock-Foia-project-dashboard/), the public guide draft, and exploratory analysis of the guiding questions: demand by agency, outcomes, exemptions, backlog and response times, appeals, staff and cost. For example, requests tripled from 560,978 (FY2008) to 1,707,434 (FY2025) and DHS now receives about 60% of all requests.  
+  * The interactive FOIA dashboard (https://bu-spark.github.io/ds-muckrock-foia-dashboard/), the public guide draft, and exploratory analysis of the guiding questions: demand by agency, outcomes, exemptions, backlog and response times, appeals, staff and cost. For example, requests tripled from 560,978 (FY2008) to 1,707,434 (FY2025) and DHS now receives about 60% of all requests.  
 * What (other) tasks could the dataset be used for?  
   * Journalism and accountability stories about specific agencies or offices, tracking the effect of policy changes or court decisions on exemption use, forecasting backlog, comparing agencies with similar workloads, and studying Exemption 3 statutes once statute names are grouped.  
 * Is there anything about the composition of the dataset or the way it was collected and preprocessed/cleaned/labeled that might impact future uses?   

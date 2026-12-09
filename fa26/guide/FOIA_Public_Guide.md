@@ -23,7 +23,7 @@ Each section introduces the relevant concepts before presenting charts and key f
 
 Selected sections include **Beyond the Overview**, which explores a specific agency or group of agencies in more detail. These examples help explain patterns behind national totals, such as whether request growth is concentrated in a few offices or whether changing closure types affect a headline percentage.
 
-Read the guide in order or go directly to a question that interests you. The figures and explanations are included here so that each section can be read independently. To select your own agencies, years, or comparisons, visit the accompanying [FOIA Dashboard](https://crazythursv50.github.io/foia-dashboard-v4c/). Its “How to use this dashboard” page explains the controls.
+Read the guide in order or go directly to a question that interests you. The figures and explanations are included here so that each section can be read independently. To select your own agencies, years, or comparisons, visit the accompanying [FOIA Dashboard](https://bu-spark.github.io/ds-muckrock-foia-dashboard/). Its “How to use this dashboard” page explains the controls.
 
 ### Where do the data come from?
 
@@ -411,7 +411,7 @@ The findings help identify agencies, periods, and patterns worth investigating f
 | Category | Source | Use in this guide |
 | --- | --- | --- |
 | Underlying data | FOIA.gov federal agency annual FOIA reports | Measures across all six questions, FY2008–FY2025 |
-| Overview charts | [FOIA Dashboard](https://crazythursv50.github.io/foia-dashboard-v4c/) | Trends and agency comparisons across the six questions |
+| Overview charts | [FOIA Dashboard](https://bu-spark.github.io/ds-muckrock-foia-dashboard/) | Trends and agency comparisons across the six questions |
 | Focused analysis | FOIA Dashboard project analyses | Request growth, release outcomes, appeals, and backlog pressure |
 | Focused analysis | Project staffing analysis | Staffing and cost changes, and relationships between staffing and processing outcomes |
 | Price adjustment data | U.S. Bureau of Labor Statistics (BLS), monthly CPI-U | Expressing processing costs in FY2025 dollars |

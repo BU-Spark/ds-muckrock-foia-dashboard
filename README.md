@@ -15,7 +15,7 @@
 
 ## Key Features
 
-- [Interactive dashboard](https://crazythursv50.github.io/DS701-Muckrock-Foia-project-dashboard/) for exploring requests, outcomes, and backlogs by year, agency, and component.
+- [Interactive dashboard](https://bu-spark.github.io/ds-muckrock-foia-dashboard/) for exploring requests, outcomes, and backlogs by year, agency, and component.
 - [Annual update pipeline](fa26/pipeline/README.md) that downloads FOIA.gov reports, rebuilds the component tables, and validates the results.
 - [Public guides](fa26/guide/), [analysis notebook](fa26/analysis/), and [storyline notebooks](fa26/storyline/) for interpreting the data.
 

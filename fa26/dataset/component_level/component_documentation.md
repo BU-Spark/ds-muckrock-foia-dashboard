@@ -12,7 +12,7 @@ The data comes from the foia.gov API and was downloaded on October 18–19, 2026
 | `other_reasons_03_11.csv` | The "Other" reasons for requests (03) and appeals (11), one row per reason | 13,903 |
 | `exemption_statutes_06.csv` | The Exemption 3 statutes (06), one row per statute cited | 16,532 |
 
-The master table has 8 ID columns and 244 data columns. Data column names start with the data type number, for example `26_Backlog__BackloggedRequestQuantity`. The [README](https://github.com/BU-Spark/ds-muckrock-liberation/blob/fa26-dev/fa26/dataset/component_level/README.md) lists the prefix for each data type.
+The master table has 8 ID columns and 244 data columns. Data column names start with the data type number, for example `26_Backlog__BackloggedRequestQuantity`. The [README](README.md) lists the prefix for each data type.
 
 ### Row types
 
