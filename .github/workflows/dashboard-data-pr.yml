@@ -1,0 +1,63 @@
+name: Open dashboard data release PR
+
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dashboard-data-release
+  cancel-in-progress: false
+
+jobs:
+  release-pr:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Copy approved component data
+        id: data
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/fa26-dev
+          git restore --source=FETCH_HEAD --worktree -- \
+            fa26/dataset/component_level/component_master_no_03_06_11.csv \
+            fa26/dataset/component_level/other_reasons_03_11.csv \
+            fa26/dataset/component_level/exemption_statutes_06.csv
+          if git diff --quiet -- fa26/dataset/component_level; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.data.outputs.changed == 'true'
+        with:
+          python-version: '3.11'
+      - name: Rebuild dashboard JSON
+        if: steps.data.outputs.changed == 'true'
+        run: |
+          python -m pip install pandas
+          python fa26/foia_dashboard/pipeline/prep.py \
+            --components fa26/dataset/component_level/component_master_no_03_06_11.csv \
+            --out fa26/foia_dashboard/docs/data
+      - name: Update dashboard data release PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          base: main
+          branch: data/dashboard-release
+          delete-branch: true
+          title: Publish approved FOIA data to the dashboard
+          commit-message: Publish approved FOIA component data
+          body: |
+            Copy the approved component tables from fa26-dev and rebuild the dashboard JSON.
+            Merging this PR publishes the updated dashboard to GitHub Pages.
+          add-paths: |
+            fa26/dataset/component_level/component_master_no_03_06_11.csv
+            fa26/dataset/component_level/other_reasons_03_11.csv
+            fa26/dataset/component_level/exemption_statutes_06.csv
+            fa26/foia_dashboard/docs/data/foia.json

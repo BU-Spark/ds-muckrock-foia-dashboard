@@ -155,7 +155,7 @@
 *Maintenance* 
 
 * If others want to extend/augment/build on/contribute to the dataset, is there a mechanism for them to do so? If so, please provide a description. 
-  * Yes. A new fiscal year can be added with the yearly pipeline ([`fa26/pipeline/`](../fa26/pipeline/README.md)), which checks foia.gov on the 1st and 15th of each month and opens a pull request when the new year is ready. The dashboard is rebuilt from the component table with `fa26/foia_dashboard/pipeline/prep.py`. The agency-level tables can be rebuilt with `merge_by_year.py` (steps in `fa26/dataset/agency_level/README.md`). Contributions go through pull requests into `fa26-dev`.
+  * Yes. A new fiscal year can be added with the yearly pipeline ([`fa26/pipeline/`](../fa26/pipeline/README.md)), which checks foia.gov on the 1st and 15th of each month and opens a pull request when the new year is ready. After a data PR merges into `fa26-dev`, the [dashboard release workflow](../.github/workflows/dashboard-data-pr.yml) rebuilds the JSON and opens or updates a PR to `main`. Merging that PR deploys the dashboard to GitHub Pages. The agency-level tables can be rebuilt with `merge_by_year.py` (steps in `fa26/dataset/agency_level/README.md`). Contributions go through pull requests into `fa26-dev`.
 
 *Other*
 
